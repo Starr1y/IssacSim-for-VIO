@@ -1,0 +1,28 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+.venv/
+
+# Machine-specific launchers and local backups
+*.lnk
+/backups/
+/shortcut_backups/
+
+# Captures and runtime state
+/Outputs/
+/outputs/
+*.log
+/runtime_check.json
+/manual_control/last_manual_capture.json
+/live_vio/last_live_capture.json
+/live_vio/last_live_session.json
+/live_vio/fanout_test/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+.isaac-station-pid-api.json
+token.txt
+*.pem
+*.key

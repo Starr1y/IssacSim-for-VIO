@@ -1,0 +1,16 @@
+{
+  "mav0/imu0/data.csv": {
+    "sha256": [
+      "73e9a96e3d09a97ad76bb9c455449d98c17425d24579f101b72ade893943933e",
+      "73e9a96e3d09a97ad76bb9c455449d98c17425d24579f101b72ade893943933e"
+    ],
+    "identical": true
+  },
+  "mav0/state_groundtruth_estimate0/data.csv": {
+    "sha256": [
+      "c1c46fc8f634764264b29e61e4ebb91ea6bb311e353ebd969163d9d5565d7d49",
+      "c1c46fc8f634764264b29e61e4ebb91ea6bb311e353ebd969163d9d5565d7d49"
+    ],
+    "identical": true
+  }
+}

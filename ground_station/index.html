@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>飞行手记 · 无人机仿真上位机</title>
+  <link rel="stylesheet" href="/station.css">
+  <script src="/station.js" defer></script>
+</head>
+<body>
+  <!-- Design pass informed by unslop by Damir Sokolovsky, CC BY 4.0. -->
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10A8 8 0 1 1 5.8 17"/></symbol>
+    <symbol id="i-zero" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-rise" viewBox="0 0 24 24"><path d="M5 20h14M12 16V4m-5 5 5-5 5 5"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M5 20h14M12 4v12m-5-5 5 5 5-5"/></symbol>
+    <symbol id="i-ccw" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol>
+    <symbol id="i-cw" viewBox="0 0 24 24"><path d="M21 5v6h-6m6 0a9 9 0 1 0-2 7"/></symbol>
+    <symbol id="i-hold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 3v4m9 5h-4m-5 9v-4m-9-5h4"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></symbol>
+    <symbol id="i-return" viewBox="0 0 24 24"><path d="M9 10 4 15l5 5m-5-5h11a5 5 0 0 0 0-10h-3"/></symbol>
+    <symbol id="i-sample" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M5 9h14M9 9v10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 1.7-3 2-3 4m0 3h.1"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h12a2 2 0 1 0-2-2m-10 6h16a2 2 0 1 1-2 2M3 16h8a2 2 0 1 1-2 2"/></symbol>
+  </svg>
+
+  <header class="topbar"><div class="top-inner">
+    <div class="brand"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg><h1>飞行手记</h1></div>
+    <div class="session-status"><span id="connection" role="status">正在连接</span><span id="vio" title="OpenVINS 定位状态">VIO 等待</span></div>
+    <div class="toolbar" aria-label="仿真播放控制">
+      <button class="control icon-button" data-command="play" data-icon="play" aria-label="继续播放" title="继续播放"></button>
+      <button class="control icon-button" data-command="pause" data-icon="pause" aria-label="暂停" title="暂停"></button>
+      <button class="control icon-button" id="vioZero" data-command="vio_zero" data-icon="zero" aria-label="OpenVINS 归零" title="OpenVINS 归零 · 对齐当前真值位置"></button>
+      <button class="control icon-button" id="restartSimulation" data-command="restart" data-icon="restart" aria-label="重新开始仿真" title="保存本轮并重新开始仿真"></button>
+      <button class="control icon-button stop" data-command="stop" data-icon="stop" aria-label="结束并保存" title="结束并保存"></button>
+    </div>
+  </div></header>
+
+  <main class="workspace">
+    <section class="controls" aria-label="飞行控制">
+      <section class="panel">
+        <div class="panel-heading"><h2>自主起降</h2><span id="mode" class="mode">等待启动</span></div>
+        <div class="altitude" title="机体 Z 高度"><output id="alt" aria-label="机体 Z 高度">—</output><span>m</span></div>
+        <p id="note" class="notice" hidden></p>
+        <label class="field">目标 Z <span class="unit">m</span><input id="height" type="number" value="6" min="1.15" max="220" step="any" title="机体世界坐标高度，平台上为 0.65 m"></label>
+        <button class="control primary full" data-command="mission" data-icon="route">一键起降</button>
+        <div class="segmented" aria-label="起降操作">
+          <button class="control icon-button" data-command="takeoff" data-icon="rise" aria-label="起飞并悬停" title="起飞并悬停"></button>
+          <button class="control icon-button" data-command="hold" data-icon="hold" aria-label="刹停悬停，取消任务" title="刹停悬停，取消任务"></button>
+          <button class="control icon-button" data-command="land" data-icon="drop" aria-label="返航降落" title="返航降落"></button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading"><h2>手动控制</h2><span class="manual-help" tabindex="0" aria-label="起飞后按住方向键移动，松开刹停，方向采用世界坐标" title="起飞后按住移动，松开刹停。方向采用世界坐标"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></span></div>
+        <div class="direction-pad" aria-label="方向控制">
+          <button class="control icon-button" data-y="15" data-icon="ccw" aria-label="左转" title="左转"></button>
+          <button class="control icon-button" data-v="0,1,0" data-icon="up" aria-label="向正 Y 移动" title="+Y"></button>
+          <button class="control icon-button" data-y="-15" data-icon="cw" aria-label="右转" title="右转"></button>
+          <button class="control icon-button" data-v="-1,0,0" data-icon="left" aria-label="向负 X 移动" title="−X"></button>
+          <button class="control icon-button" data-command="hold" data-icon="hold" aria-label="悬停" title="悬停"></button>
+          <button class="control icon-button" data-v="1,0,0" data-icon="right" aria-label="向正 X 移动" title="+X"></button>
+          <button class="control icon-button" data-v="0,0,0.6" data-icon="rise" aria-label="上升" title="上升"></button>
+          <button class="control icon-button" data-v="0,-1,0" data-icon="down" aria-label="向负 Y 移动" title="−Y"></button>
+          <button class="control icon-button" data-v="0,0,-0.6" data-icon="drop" aria-label="下降" title="下降"></button>
+        </div>
+        <form class="target-form" id="targetForm">
+          <div class="subheading">目标点 <span class="unit">m</span></div>
+          <div class="coordinates">
+            <label class="field">X<input id="x" type="number" value="2" step="any" required></label>
+            <label class="field">Y<input id="y" type="number" value="0" step="any" required></label>
+            <label class="field">Z<input id="z" type="number" value="6" step="any" min="1.15" max="220" required></label>
+            <button class="control icon-button" data-icon="right" aria-label="飞往目标点" title="飞往目标点"></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>IMU 噪声</h2>
+          <label class="switch" title="白噪声与零偏随机游走"><input id="noiseEnabled" type="checkbox" checked aria-label="启用 IMU 噪声"><span></span></label>
+        </div>
+        <form id="noiseForm" class="inline-form">
+          <label class="field">强度 <span class="unit">×</span><input id="noiseScale" type="number" min="0" max="10" step="any" value="1" required></label>
+          <button class="control icon-button" data-icon="check" aria-label="应用 IMU 噪声设置" title="应用 IMU 噪声设置"></button>
+        </form>
+        <p id="noiseState" class="muted" role="status">等待同步</p>
+      </section>
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>风扰动</h2>
+          <label class="switch" title="启用随高度增强的风和阵风"><input id="windEnabled" type="checkbox" aria-label="启用风扰动"><span></span></label>
+        </div>
+        <form id="windForm" class="inline-form">
+          <label class="field">强度 <span class="unit">×</span><input id="windStrength" type="number" min="0" max="4" step=".1" value="1" required title="0–4 倍。实际风扰随高度与阵风变化"></label>
+          <label class="field">朝向 <span class="unit">°</span><input id="windBearing" type="number" min="0" max="359.9" step="any" value="0" required title="0°吹向 +X，90°吹向 +Y"></label>
+          <button class="control icon-button" data-icon="check" aria-label="应用风扰动设置" title="应用风扰动设置"></button>
+        </form>
+        <p id="windStatus" class="muted" role="status">已关闭</p>
+      </section>
+      <section class="panel">
+        <div class="panel-heading"><h2>PID 调参</h2><span id="pidAvailability" class="muted">等待连接</span></div>
+        <form id="pidForm" class="pid-grid">
+          <label class="field">位置 Kp<input id="position_kp" type="number" step="any" required></label>
+          <label class="field">速度 Kp<input id="velocity_kp" type="number" step="any" required></label>
+          <label class="field">速度 Ki<input id="velocity_ki" type="number" step="any" required></label>
+          <label class="field">速度 Kd<input id="velocity_kd" type="number" step="any" required></label>
+          <button class="control" id="pidApply" data-icon="check">应用参数</button>
+          <button class="control" id="pidReset" type="button" data-icon="ccw">恢复默认</button>
+        </form>
+        <div class="pid-grid pid-actions">
+          <button class="control" id="pidLocal" type="button">本地试跑</button>
+          <button class="control" id="pidApi" type="button">API 一键调参</button>
+        </div>
+        <p id="pidTrial" class="muted" role="status" hidden></p>
+        <button class="control full" id="pidFill" type="button" hidden>应用推荐值</button>
+      </section>
+    </section>
+
+    <section class="flight-data" aria-label="航迹与数据">
+      <section class="panel plot-panel">
+        <div class="panel-heading"><h2>飞行航迹</h2><div class="legend"><span class="key actual">实际</span><span class="key planned">规划</span><span class="key target">目标</span></div></div>
+        <canvas id="map" role="img" aria-label="机体世界坐标 XY 航迹和编号航点"></canvas>
+        <div class="metrics">
+          <div><span class="muted">位置 · m</span><output id="position">—</output></div>
+          <div><span class="muted">速度 · m/s</span><output id="speed">—</output></div>
+          <div><span class="muted">仿真 · s</span><output id="simTime">—</output></div>
+          <div><span class="muted">航点</span><output id="routeProgress">—</output></div>
+        </div>
+      </section>
+
+      <section class="panel plot-panel" id="heightPanel">
+        <div class="panel-heading">
+          <h2 id="heightTitle">高度随时间</h2>
+          <div class="legend"><span class="key actual">仿真真值</span><span class="key vio">OpenVINS</span><span class="key fused">融合高度</span><span class="key target">控制目标</span></div>
+        </div>
+        <div class="height-tools">
+          <div class="height-tabs" role="group" aria-label="高度图视图">
+            <button id="heightAbsolute" type="button" aria-pressed="true">高度</button>
+            <button id="heightError" type="button" aria-pressed="false">误差</button>
+          </div>
+          <select id="heightWindow" aria-label="高度图时间范围"><option value="full">全程</option><option value="30">最近 30 秒</option></select>
+        </div>
+        <canvas id="heightChart" role="img" aria-label="仿真真值、OpenVINS 估计、传感器融合和控制目标的机体 Z 高度"></canvas>
+        <div class="chart-footer"><span id="heightStatus" class="muted">等待高度观测</span><output id="heightCursor" class="muted"></output></div>
+        <dl class="height-readouts">
+          <div><dt>真值</dt><dd id="actualHeight">—</dd></div>
+          <div><dt>OpenVINS</dt><dd id="vioHeight" class="vio-value">—</dd><small id="vioError" class="muted"></small></div>
+          <div><dt>融合</dt><dd id="fusedHeight" class="fused-value">—</dd><small id="fusedError" class="muted"></small></div>
+        </dl>
+      </section>
+
+      <div class="detail-grid">
+        <section class="panel">
+          <div class="panel-heading"><h2>多航点路径</h2><div class="toolbar">
+            <button class="icon-button" id="exampleRoute" data-icon="sample" aria-label="填入低空方形航线" title="填入低空方形航线"></button>
+            <button class="icon-button" id="exampleHighRoute" data-icon="rise" aria-label="填入 120 米高空航线" title="填入 120 米高空航线"></button>
+          </div></div>
+          <form id="routeForm">
+            <label class="field">X, Y, Z <span class="unit">m · 每行一点</span>
+              <textarea id="routeInput" spellcheck="false" required title="世界坐标，支持逐行输入或 JSON 数组">0,0,6
+3,0,6
+3,3,6
+0,3,6
+0,0,6</textarea>
+            </label>
+            <div class="route-options">
+              <label class="field">每点悬停 <span class="unit">s</span><input id="dwell" type="number" min="0" max="30" step="any" value="1" required></label>
+              <label class="check" title="关闭后在末端航点悬停"><input id="routeLand" type="checkbox" checked> 返航降落</label>
+            </div>
+            <button class="control full" data-icon="route">执行路径</button>
+          </form>
+        </section>
+
+        <section class="panel session-panel">
+          <div class="panel-heading"><h2>采集记录</h2></div>
+          <dl class="counts"><div><dt>双目帧对</dt><dd id="frameCount">—</dd></div><div><dt>IMU</dt><dd id="imuCount">—</dd></div><div><dt>VIO 位姿</dt><dd id="poseCount">—</dd></div></dl>
+          <p id="output" class="muted path"></p>
+          <div id="log" class="log" aria-label="指令回执"></div>
+          <details><summary>运行信息</summary><p>控制反馈使用仿真状态。上位机路径飞行不避障。</p><p>双目 20 Hz · IMU 200 Hz。OpenVINS 高度与 RViz 使用同一首帧对齐。</p><p id="writeHealth"></p></details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <dialog id="pidApiDialog" aria-labelledby="pidApiTitle">
+    <form id="pidApiForm">
+      <div class="panel-heading"><h2 id="pidApiTitle">模型 API 调参</h2><button id="pidApiClose" type="button">取消</button></div>
+      <label class="field">接口地址<input id="pidApiUrl" type="url" placeholder="https://api.example.com/v1" maxlength="1000" required></label>
+      <label class="field">模型 ID<input id="pidApiModel" type="text" maxlength="256" required></label>
+      <label class="field">API 密钥<input id="pidApiKey" type="password" maxlength="4096" autocomplete="off" required></label>
+      <p class="muted">仅发送 PID 增益和试跑指标。这里填写的密钥只用于本次请求。</p>
+      <button class="primary full" type="submit">用此配置试跑</button>
+      <button class="full" id="pidApiStored" type="button" hidden>用本机已有配置试跑</button>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

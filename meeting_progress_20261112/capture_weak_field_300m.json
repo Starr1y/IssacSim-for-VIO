@@ -1,0 +1,44 @@
+{
+  "scene_file": "D:\\IssacProjects\\IsaacSim_OpenVINS_\u57fa\u7840\u73af\u5883\\meeting_scenarios\\weak_field_300m.usda",
+  "output_root": "D:/IssacProjects/Outputs",
+  "sequence_name": "meeting_weak_field_300m_20261112",
+  "start_s": 0.0,
+  "duration_s": null,
+  "timestamp_origin_ns": "1700000000000000000",
+  "camera": {
+    "stereo": false,
+    "rate_hz": 20,
+    "resolution_wh": [
+      752,
+      480
+    ],
+    "focal_length_mm": 4.0,
+    "horizontal_aperture_mm": 6.4,
+    "baseline_m": 0.11,
+    "body_offset_m": [
+      0.0,
+      0.0,
+      -0.12
+    ],
+    "rt_subframes": 4
+  },
+  "imu": {
+    "rate_hz": 200,
+    "gravity_m_s2": 9.81,
+    "source": "trajectory_finite_difference",
+    "noise_enabled": true,
+    "seed": 42,
+    "gyroscope_noise_density": 0.00016968,
+    "accelerometer_noise_density": 0.002,
+    "gyroscope_random_walk": 1.9393e-05,
+    "accelerometer_random_walk": 0.003
+  },
+  "extras": {
+    "copy_reference_map_and_dem": false,
+    "export_image_aligned_pose": true,
+    "export_synthetic_geodetic_gt": true,
+    "origin_lat_deg": 0.0,
+    "origin_lon_deg": 0.0,
+    "origin_ellipsoid_height_m": 0.0
+  }
+}

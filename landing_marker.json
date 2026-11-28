@@ -1,0 +1,25 @@
+{
+  "prim_path": "/World/Environment/LandingMarker",
+  "center_world_xy_m": [
+    0,
+    0
+  ],
+  "board_size_m": [
+    8,
+    8,
+    0.16
+  ],
+  "board_top_z_m": 0.16,
+  "cross_span_m": 6,
+  "cross_stroke_m": 1.4,
+  "cross_top_z_m": 0.17,
+  "colors": "white background and red cross",
+  "purpose": "visual takeoff/landing reference only; no automatic detector or landing controller",
+  "minimum_commanded_height_m": 0.65,
+  "reference_map_note": "01_map/reference_map.png re-rendered with marker and tracking dots; flat DEM excludes the 0.16 m board height.",
+  "tracking_dots": 57,
+  "tracking_dots_purpose": "small asymmetric white features on the red center for low-altitude tracking; no coordinate information fed to VIO",
+  "ground_body_z_m": 0.65,
+  "feet_contact_z_m": 0.16,
+  "outside_landing_area_minimum_height_m": 15
+}

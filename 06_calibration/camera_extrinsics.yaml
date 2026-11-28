@@ -1,0 +1,13 @@
+# p_imu = T_imu_camera * p_camera; optical X right, Y down, Z forward.
+T_imu_camera:
+  - [1.0, 0.0, 0.0, 0.0]
+  - [0.0, -1.0, 0.0, 0.0]
+  - [0.0, 0.0, -1.0, -0.12]
+  - [0.0, 0.0, 0.0, 1.0]
+T_imu_camera_right:
+  - [1.0, 0.0, 0.0, 0.2]
+  - [0.0, -1.0, 0.0, 0.0]
+  - [0.0, 0.0, -1.0, -0.12]
+  - [0.0, 0.0, 0.0, 1.0]
+imu_position_body_m: [0.0, 0.0, 0.0]
+gnss_antenna: null

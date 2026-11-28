@@ -1,0 +1,9 @@
+# Shared by cam0 and cam1; authoritative estimator chain: ../openvins_stereo_config/kalibr_imucam_chain.yaml
+camera_model: pinhole
+distortion_model: radtan
+intrinsics: [470.0, 470.0, 376.0, 240.0]
+distortion_coeffs: [0.0, 0.0, 0.0, 0.0]
+resolution: [752, 480]
+rate_hz_target: 20
+camera_count: 2
+baseline_m: 0.2

@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "frames": 301,
+    "imu": 3001,
+    "estimates": 231
+  },
+  "ended": true,
+  "error": null,
+  "session": "live_manual_20261112_140512_793001",
+  "first_estimate_before_stream_end": true,
+  "display_alignment": "first estimate pose matched to contemporaneous GT pose; fixed scale; no future GT",
+  "transport": "local length-prefixed TCP",
+  "dataset": "D:\\IssacProjects\\Outputs\\live_manual_20261112_140512_793001",
+  "first_estimate_s": 3.45,
+  "last_estimate_s": 14.95,
+  "first_pose_aligned_position_rmse_m": 0.2905016856354527,
+  "full_SE3_position_rmse_m": 0.18866326652424267,
+  "full_SE3_max_error_m": 0.3546009161518923,
+  "metric_scale_fixed_at_1": true,
+  "valid_session_transport": true,
+  "accuracy_acceptance_threshold_not_defined": true
+}

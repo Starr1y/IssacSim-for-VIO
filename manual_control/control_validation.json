@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "test": "scripted control in Isaac Sim, followed by actual trajectory image replay/export",
+  "manual_desktop_keys_tested": false,
+  "recorded_pose_samples": 2201,
+  "image_frames": 221,
+  "imu_gt_rows": 2201,
+  "initial_hold_s": 3,
+  "first_position_m": [
+    0.0,
+    0.0,
+    30.0
+  ],
+  "last_position_m": [
+    1.428924686401498,
+    4.426897108208338,
+    30.714462343200715
+  ],
+  "position_min_m": [
+    0.0,
+    0.0,
+    30.0
+  ],
+  "position_max_m": [
+    1.428924686401498,
+    4.426897108208338,
+    30.714462343200715
+  ],
+  "moving_images_confirmed": true,
+  "quaternion_yaw_change_confirmed": true,
+  "source_scene_time_samples": 2201,
+  "dataset": "D:\\IssacProjects\\Outputs\\manual_20261112_131549_819468"
+}

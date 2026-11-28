@@ -1,0 +1,19 @@
+{
+  "sequence": "D:\\IssacProjects\\Outputs\\meeting_weak_field_30m_20261112",
+  "exit_code": 0,
+  "input_camera_frames": 1261,
+  "algorithm": "OpenVINS mono, static initialization, initial-only ZUPT, fixed calibration",
+  "status": "evaluated",
+  "estimated_poses": 1212,
+  "output_frame_fraction": 0.9611419508326725,
+  "first_estimate_s": 2.45,
+  "last_estimate_s": 63.0,
+  "position_rmse_m": 520.8146098451932,
+  "position_max_error_m": 1388.390429711587,
+  "alignment": "SE3 position alignment; scale fixed at 1; full matched trajectory",
+  "singular_values": [
+    6580555.598397637,
+    200035.12325159443,
+    1376.5968462619942
+  ]
+}

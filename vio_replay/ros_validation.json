@@ -1,0 +1,20 @@
+{
+  "received": {
+    "image": 1261,
+    "imu": 12601,
+    "gt": 1248,
+    "vio": 1223,
+    "scene": 25,
+    "clock": 12600
+  },
+  "last_message_sizes": {
+    "scene": 637,
+    "gt": 1261,
+    "vio": 1209,
+    "clock": 1700000062995000000
+  },
+  "errors": [],
+  "unique_imu_timestamps": 12601,
+  "missing_imu_timestamps": 0,
+  "pass": true
+}

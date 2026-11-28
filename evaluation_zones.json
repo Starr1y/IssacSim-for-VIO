@@ -1,0 +1,115 @@
+{
+  "zones": [
+    {
+      "id": "rich",
+      "name": "Non-repeating dense blocks",
+      "center": [
+        25,
+        0
+      ],
+      "size": [
+        20,
+        20
+      ],
+      "camera": [
+        43,
+        -19,
+        23
+      ]
+    },
+    {
+      "id": "repeating",
+      "name": "Repetitive block corridor",
+      "center": [
+        -25,
+        0
+      ],
+      "size": [
+        24,
+        18
+      ],
+      "camera": [
+        -6,
+        -22,
+        22
+      ]
+    },
+    {
+      "id": "weak",
+      "name": "Low-texture apron",
+      "center": [
+        0,
+        30
+      ],
+      "size": [
+        20,
+        16
+      ],
+      "camera": [
+        18,
+        10,
+        21
+      ]
+    }
+  ],
+  "rich_blocks": 64,
+  "repetitive_blocks": 66,
+  "hidden_original_objects": [
+    "/World/Environment/Features/F0019",
+    "/World/Environment/Features/F0022",
+    "/World/Environment/Features/F0031",
+    "/World/Environment/Features/F0042",
+    "/World/Environment/Features/F0044",
+    "/World/Environment/Features/F0060",
+    "/World/Environment/Features/F0069",
+    "/World/Environment/Features/F0101",
+    "/World/Environment/Features/F0106",
+    "/World/Environment/Features/F0107",
+    "/World/Environment/Features/F0123",
+    "/World/Environment/Features/F0145",
+    "/World/Environment/Features/F0172",
+    "/World/Environment/Features/F0200",
+    "/World/Environment/Features/F0245",
+    "/World/Environment/Features/F0258",
+    "/World/Environment/Features/F0262",
+    "/World/Environment/Features/F0267",
+    "/World/Environment/Features/F0286",
+    "/World/Environment/Features/F0296",
+    "/World/Environment/Features/F0331",
+    "/World/Environment/Features/F0354",
+    "/World/Environment/Features/F0379",
+    "/World/Environment/Features/F0415",
+    "/World/Environment/Features/F0422",
+    "/World/Environment/Features/F0432",
+    "/World/Environment/Features/F0442",
+    "/World/Environment/Features/F0473",
+    "/World/Environment/Features/F0475",
+    "/World/Environment/Features/F0490",
+    "/World/Environment/Features/F0506",
+    "/World/Environment/Features/F0530",
+    "/World/Environment/Features/F0536",
+    "/World/Environment/Features/F0538",
+    "/World/Environment/Features/F0578",
+    "/World/Environment/Features/F0588",
+    "/World/Environment/Obstacles/B21",
+    "/World/Environment/Obstacles/B28"
+  ],
+  "ruler": {
+    "start": [
+      15,
+      -11
+    ],
+    "end": [
+      35,
+      -11
+    ],
+    "tick_spacing_m": 1,
+    "major_tick_spacing_m": 5
+  },
+  "purpose": "controlled texture/depth comparison; no guarantee of accuracy; GT and estimates must be evaluated on identical routes",
+  "recommended_altitudes_m": [
+    6,
+    12,
+    30
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "pass": true,
+  "receivers": [
+    {
+      "counts": {
+        "frames": 301,
+        "imu": 3001,
+        "estimates": 225,
+        "left_images": 301,
+        "right_images": 301
+      },
+      "camera_count": 2,
+      "baseline_m": 0.2,
+      "ended": true,
+      "error": null,
+      "session": "fanout_validation",
+      "first_estimate_before_stream_end": true,
+      "display_alignment": "first estimate pose matched to contemporaneous GT pose; fixed scale; no future GT",
+      "transport": "WebSocket relay"
+    },
+    {
+      "counts": {
+        "frames": 301,
+        "imu": 3001,
+        "estimates": 225,
+        "left_images": 301,
+        "right_images": 301
+      },
+      "camera_count": 2,
+      "baseline_m": 0.2,
+      "ended": true,
+      "error": null,
+      "session": "fanout_validation",
+      "first_estimate_before_stream_end": true,
+      "display_alignment": "first estimate pose matched to contemporaneous GT pose; fixed scale; no future GT",
+      "transport": "WebSocket relay"
+    }
+  ],
+  "tls_verified_with_explicit_test_CA": true,
+  "independent_ros_domains": [
+    40,
+    41
+  ],
+  "real_openvins_instances": 2,
+  "camera_count": 2,
+  "baseline_m": 0.2,
+  "source_wall_packet_rate_hz": 6.67,
+  "scope": "one WSS relay and two independent ROS/OpenVINS stacks over loopback; no real WAN deployed"
+}

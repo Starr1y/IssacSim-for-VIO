@@ -1,0 +1,8 @@
+{
+  "pass": true,
+  "receivers": 2,
+  "packets_per_receiver": 22,
+  "identical_payloads": true,
+  "bad_token_rejected": true,
+  "test_scope": "two WebSocket subscribers over loopback, not a public cross-network deployment"
+}

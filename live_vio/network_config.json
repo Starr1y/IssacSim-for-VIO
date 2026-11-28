@@ -1,0 +1,14 @@
+{
+  "mode": "local",
+  "local_port": 18765,
+  "ros_domain_id": 38,
+  "relay_url": "",
+  "token_file": "",
+  "ca_file": "",
+  "stream": "demo",
+  "estimator_config": "../openvins_stereo_config/estimator_config.yaml",
+  "estimator_executable": "~/isaac_openvins/live_features_build/openvins_live",
+  "python_executable": "/opt/isaac-vio-runtime/bin/python",
+  "scene_file": "scene.json",
+  "estimator_library_dir": "/home/starry/isaac_openvins/landmark_tracking_build"
+}

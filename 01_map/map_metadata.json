@@ -1,0 +1,32 @@
+{
+  "scene_type": "synthetic procedural VIO/map-localization baseline",
+  "world_axes": "ENU: X east, Y north, Z up",
+  "geodetic_origin": {
+    "latitude_deg": 0,
+    "longitude_deg": 0,
+    "ellipsoid_height_m": 0,
+    "note": "arbitrary synthetic origin, not a real surveyed site"
+  },
+  "bounds_enu_m": [
+    -100,
+    -80,
+    100,
+    80
+  ],
+  "map_camera": "/World/MapCamera",
+  "map_resolution_wh": [
+    2000,
+    1600
+  ],
+  "map_gsd_m": 0.1,
+  "pixel_center_to_enu": {
+    "east": "-100+(u+0.5)*0.1",
+    "north": "80-(v+0.5)*0.1"
+  },
+  "map_status": "Reference map rendered from the updated scene including the visual landmarks",
+  "dem": "flat ground z=0; obstacles excluded",
+  "dsm_status": "not supplied",
+  "timestamp": "simulation nanoseconds from zero; not UTC/GPS time",
+  "scene_revision": "visual_landmarks_20261128",
+  "flat_dem_note": "DEM remains flat ground; raised landing board surface z=.16 is not represented in the DEM"
+}

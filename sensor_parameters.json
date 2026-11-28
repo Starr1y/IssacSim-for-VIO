@@ -1,0 +1,86 @@
+{
+  "isaac_sim": "6.2.0",
+  "resolution_wh": [
+    752,
+    480
+  ],
+  "camera_rate_hz_target": 20,
+  "physics_rate_hz": 200,
+  "imu_rate_hz_target": 200,
+  "camera_model": "pinhole",
+  "intrinsics_fx_fy_cx_cy": [
+    470,
+    470,
+    376,
+    240
+  ],
+  "distortion_k1_k2_p1_p2": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "T_imu_camera_optical": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      -1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      -1,
+      -0.12
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "transform_definition": "p_imu = T_imu_camera_optical * p_camera; optical x right y down z forward",
+  "trajectory": "63 seconds: 3 seconds stationary, then smooth figure-eight with height and attitude excitation",
+  "sensor_paths": {
+    "camera": "/World/DroneRig/Camera",
+    "imu": "/World/DroneRig/IMU",
+    "camera_right": "/World/DroneRig/CameraRight"
+  },
+  "status": "Stereo capture and OpenVINS validated; current data calibration is also stored per sequence. Capture IMU is synthetic kinematic IMU, not the legacy PhysX smoke-check reading.",
+  "camera_count": 2,
+  "stereo": true,
+  "baseline_m": 0.2,
+  "T_imu_camera_right_optical": [
+    [
+      1,
+      0,
+      0,
+      0.2
+    ],
+    [
+      0,
+      -1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      -1,
+      -0.12
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ]
+}
