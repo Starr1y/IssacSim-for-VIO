@@ -1,4 +1,4 @@
 @echo off
 setlocal
-"D:\isaac-sim-standalone-6.2.0\kit\python\python.exe" "%~dp0validate_euroc.py" %*
+call "%~dp0scripts\isaac_python.bat" "%~dp0validate_euroc.py" %*
 if errorlevel 1 pause

@@ -1,0 +1,19 @@
+name: Repository checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_repository.py
+      - run: node --check ground_station/station.js
+      - name: Check Bash launchers
+        run: git ls-files -z '*.sh' | xargs -0 -n1 bash -n

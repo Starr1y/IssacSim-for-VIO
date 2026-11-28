@@ -17,6 +17,9 @@ __pycache__/
 /live_vio/last_live_capture.json
 /live_vio/last_live_session.json
 /live_vio/fanout_test/
+/live_vio/network_config.local.json
+/openvins_drone_lab.before_trajectory_edit.usda
+/trajectory_settings.json
 
 # Local credentials
 .env

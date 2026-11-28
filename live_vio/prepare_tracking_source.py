@@ -1,7 +1,8 @@
 from pathlib import Path
-import shutil,subprocess
-src=Path('/home/starry/isaac_openvins/open_vins-master')
-dst=Path('/home/starry/isaac_openvins/landmark_tracking_source')
+import shutil
+base = Path.home() / 'isaac_openvins'
+src = base / 'open_vins-master'
+dst = base / 'landmark_tracking_source'
 if not dst.exists():shutil.copytree(src,dst,ignore=shutil.ignore_patterns('.git'))
 f=dst/'ov_core/src/track/TrackKLT.cpp';s=(src/'ov_core/src/track/TrackKLT.cpp').read_text()
 needle='''      // Loop through and record only ones that are valid

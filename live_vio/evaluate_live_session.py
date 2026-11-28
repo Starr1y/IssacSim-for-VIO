@@ -2,7 +2,7 @@
 import argparse,csv,json,sys
 from pathlib import Path
 p=argparse.ArgumentParser();p.add_argument('session',type=Path);a=p.parse_args();run=a.session
-sys.path.insert(0,'D:/IssacProjects/IsaacSim_OpenVINS_基础环境')
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from euroc_export import dependencies,matrix
 np,_,_=dependencies()
 capture=json.loads((run/'capture.json').read_text());root=Path(capture['sequence']);e=np.loadtxt(run/'estimate.tum',ndmin=2);assert np.isfinite(e).all() and np.all(np.diff(e[:,0])>0)

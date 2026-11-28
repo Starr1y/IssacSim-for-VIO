@@ -1,6 +1,6 @@
 {
-  "scene_file": "D:\\IssacProjects\\IsaacSim_OpenVINS_\u57fa\u7840\u73af\u5883\\meeting_scenarios\\weak_field_30m.usda",
-  "output_root": "D:/IssacProjects/Outputs",
+  "scene_file": "weak_field_30m.usda",
+  "output_root": "../../Outputs",
   "sequence_name": "meeting_weak_field_30m_20261112",
   "start_s": 0.0,
   "duration_s": null,

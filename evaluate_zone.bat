@@ -5,8 +5,8 @@ if "%~1"=="" (
  exit /b 1
 )
 if "%~2"=="" (
- "D:\isaac-sim-standalone-6.2.0\kit\python\python.exe" -u "%~dp0run_evaluation_zone.py" --zone "%~1"
+ call "%~dp0scripts\isaac_python.bat" "%~dp0run_evaluation_zone.py" --zone "%~1"
 ) else (
- "D:\isaac-sim-standalone-6.2.0\kit\python\python.exe" -u "%~dp0run_evaluation_zone.py" --zone "%~1" --height "%~2"
+ call "%~dp0scripts\isaac_python.bat" "%~dp0run_evaluation_zone.py" --zone "%~1" --height "%~2"
 )
 if errorlevel 1 pause

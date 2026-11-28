@@ -5,13 +5,14 @@ from datetime import datetime
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
 from euroc_export import dependencies
+from project_paths import load_capture_config
 np,Usd,Gf=dependencies()
 
 def make_route(zone,height=6.,leg_s=5.):
  zones={z['id']:z for z in json.loads((ROOT/'evaluation_zones.json').read_text(encoding='utf-8'))['zones']}
  if zone not in zones:raise ValueError('zone must be rich, repeating or weak')
  if height<4 or height>60 or leg_s<2:raise ValueError('height must be 4..60 m; leg_s must be >=2 s')
- cfg=json.loads((ROOT/'capture_config.json').read_text(encoding='utf-8'));name='eval_'+zone+'_h'+str(height).replace('.','p')+'_'+datetime.now().strftime('%Y%m%d_%H%M%S_%f');folder=Path(cfg['output_root'])/'evaluation_recordings'/name;folder.mkdir(parents=True)
+ cfg=load_capture_config();name='eval_'+zone+'_h'+str(height).replace('.','p')+'_'+datetime.now().strftime('%Y%m%d_%H%M%S_%f');folder=Path(cfg['output_root'])/'evaluation_recordings'/name;folder.mkdir(parents=True)
  stage=Usd.Stage.Open(str(ROOT/'openvins_drone_lab.usda'));scene=folder/'route.usda';stage.GetRootLayer().Export(str(scene));s=Usd.Stage.Open(str(scene));rig=s.GetPrimAtPath('/World/DroneRig');tr=rig.GetAttribute('xformOp:translate');qt=rig.GetAttribute('xformOp:orient');tr.Clear();qt.Clear()
  cx,cy=zones[zone]['center'];points=[(cx-2,cy-2,height),(cx+2,cy-2,height),(cx+2,cy+2,height),(cx-2,cy+2,height),(cx-2,cy-2,height)];hold=5.;duration=hold+4*leg_s;steps=round(duration*200)
  tr.Set(Gf.Vec3d(*points[0]));qt.Set(Gf.Quatf(1));s.SetTimeCodesPerSecond(200);s.SetStartTimeCode(0);s.SetEndTimeCode(steps)

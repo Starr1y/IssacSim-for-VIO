@@ -1,5 +1,5 @@
 {
-  "source_scene": "D:\\IssacProjects\\IsaacSim_OpenVINS_\u57fa\u7840\u73af\u5883\\openvins_drone_lab.usda",
+  "source_scene": "../openvins_drone_lab.usda",
   "frame": "world",
   "units": "metres",
   "up_axis": "Z",

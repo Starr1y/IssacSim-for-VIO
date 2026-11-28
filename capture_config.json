@@ -1,6 +1,6 @@
 {
   "scene_file": "openvins_drone_lab.usda",
-  "output_root": "D:/IssacProjects/Outputs",
+  "output_root": "../Outputs",
   "sequence_name": "sim_euroc_01",
   "start_s": 0.0,
   "duration_s": null,

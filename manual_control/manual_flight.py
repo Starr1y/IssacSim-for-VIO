@@ -1,7 +1,10 @@
 import json,os,subprocess,sys,tempfile
 from pathlib import Path
-HERE=Path(__file__).resolve().parent;ENV=Path('D:/IssacProjects/IsaacSim_OpenVINS_基础环境');ISAAC=Path('D:/isaac-sim-standalone-6.2.0');PY=ISAAC/'kit/python/python.exe'
-env=os.environ.copy();env.update(PYTHONPATH=str(ISAAC/'site'),CARB_APP_PATH=str(ISAAC/'kit'),ISAAC_PATH=str(ISAAC),EXP_PATH=str(ISAAC/'apps'))
+HERE=Path(__file__).resolve().parent;ENV=HERE.parent
+sys.path.insert(0,str(ENV))
+from project_paths import isaac_environment, isaac_root
+ISAAC=isaac_root();PY=ISAAC/'kit/python/python.exe'
+env=isaac_environment(ISAAC)
 request=Path(tempfile.gettempdir())/('isaac_manual_'+str(os.getpid())+'.json')
 if request.exists():raise FileExistsError(request)
 command=[str(PY),'-u',str(HERE/'record_manual.py'),'--request',str(request),*sys.argv[1:]]

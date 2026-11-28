@@ -1,10 +1,11 @@
 ﻿"""EuRoC-format export of a baked USD sensor trajectory; no flight dynamics."""
 import csv, json, math, shutil
 from pathlib import Path
+from project_paths import isaac_root
 
 def dependencies():
     import os, sys
-    base=Path('D:/isaac-sim-standalone-6.2.0')
+    base=isaac_root()
     try: import numpy
     except ImportError:
         bundle=next(base.glob('extscache/omni.cip.pip-*/pip_prebundle'))

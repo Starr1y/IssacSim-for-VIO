@@ -1,7 +1,8 @@
 """Start local ROS estimator, receiver and RViz; manage them as one session."""
 import argparse,json,os,subprocess,time,signal,shutil,hashlib
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--run',required=True);p.add_argument('--no-viewer',action='store_true');p.add_argument('--receiver-only',action='store_true');a=p.parse_args();HERE=Path(__file__).resolve().parent;run=Path(a.run);run.mkdir(parents=True,exist_ok=True);cfg=json.loads((HERE/'network_config.json').read_text(encoding='utf-8-sig'));os.environ['ROS_DOMAIN_ID']=str(cfg['ros_domain_id']);os.environ['ROS_LOCALHOST_ONLY']='1';runtime=cfg.get('python_executable','/opt/isaac-vio-runtime/bin/python');jobs=[];logs=[];stopping=False
+from network_settings import load_network_config, receiver_python
+p=argparse.ArgumentParser();p.add_argument('--run',required=True);p.add_argument('--no-viewer',action='store_true');p.add_argument('--receiver-only',action='store_true');a=p.parse_args();HERE=Path(__file__).resolve().parent;run=Path(a.run);run.mkdir(parents=True,exist_ok=True);cfg=load_network_config(HERE);os.environ['ROS_DOMAIN_ID']=str(cfg['ros_domain_id']);os.environ['ROS_LOCALHOST_ONLY']='1';runtime=str(receiver_python(cfg));jobs=[];logs=[];stopping=False
 
 def stop(sig=None,frame=None):
  global stopping
@@ -10,7 +11,10 @@ signal.signal(signal.SIGTERM,stop);signal.signal(signal.SIGINT,stop)
 def spawn(name,args,env=None):
  f=open(run/(name+'.log'),'wb');logs.append(f);q=subprocess.Popen(args,stdout=f,stderr=subprocess.STDOUT,env=env);jobs.append(q);return q
 try:
- core=str(Path(cfg.get('estimator_executable','~/isaac_openvins/live_features_build/openvins_live')).expanduser());config=str((HERE/cfg.get('estimator_config','../openvins_stereo_config/estimator_config.yaml')).resolve());scene=str((HERE/cfg.get('scene_file','scene.json')).resolve())
+ if not Path(runtime).is_file():raise FileNotFoundError('Set up the WSL receiver Python environment: '+runtime)
+ core=str(Path(cfg['estimator_executable']).expanduser())
+ config=str((HERE/cfg['estimator_config']).resolve())
+ scene=(HERE/cfg['scene_file']).resolve()
  scene_snapshot=run/'scene.json';shutil.copy2(scene,scene_snapshot);scene=str(scene_snapshot)
  profile=run/'estimator_profile';profile.mkdir(exist_ok=True)
  for source in Path(config).parent.glob('*.yaml'):shutil.copy2(source,profile/source.name)

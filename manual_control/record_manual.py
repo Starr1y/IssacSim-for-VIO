@@ -2,19 +2,20 @@
 import argparse,json,sys,time
 from pathlib import Path
 from datetime import datetime
-HERE=Path(__file__).resolve().parent;ENV=Path('D:/IssacProjects/IsaacSim_OpenVINS_基础环境')
+HERE=Path(__file__).resolve().parent;ENV=HERE.parent
 p=argparse.ArgumentParser();p.add_argument('--request',type=Path,required=True);p.add_argument('--control-test',action='store_true');a,kit=p.parse_known_args();sys.argv=[sys.argv[0],*kit]
 from isaacsim import SimulationApp
 app=SimulationApp({'headless':a.control_test,'width':1100,'height':720,'renderer':'RaytracedLighting','anti_aliasing':2})
 sys.path.insert(0,str(ENV))
 from euroc_export import dependencies
+from project_paths import load_capture_config
 from flight_control import Controller
 from flight_modes import FlightModes
 np,Usd,Gf=dependencies()
 from pxr import UsdGeom,UsdPhysics
 import omni.usd,omni.timeline,omni.ui as ui,omni.appwindow,carb.input
 from omni.kit.viewport.utility import get_active_viewport
-cfg=json.loads((HERE/'control_config.json').read_text(encoding='utf-8-sig'));sensor=json.loads((ENV/'capture_config.json').read_text(encoding='utf-8-sig'))
+cfg=json.loads((HERE/'control_config.json').read_text(encoding='utf-8-sig'));sensor=load_capture_config()
 assert sensor['imu']['rate_hz']==200 and sensor['camera']['rate_hz']==20
 scene=ENV/'openvins_drone_lab.usda';omni.usd.get_context().open_stage(str(scene))
 for _ in range(10):app.update()

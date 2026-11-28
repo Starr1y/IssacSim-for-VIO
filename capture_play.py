@@ -1,6 +1,7 @@
 """Capture a EuRoC-style synthetic sequence. Edit capture_config.json to configure."""
 import argparse, csv, json, sys, time
 from pathlib import Path
+from project_paths import load_capture_config
 ROOT=Path(__file__).resolve().parent
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--config',type=Path,default=ROOT/'capture_config.json')
@@ -9,7 +10,7 @@ p.add_argument('--sequence',help='Override output sequence folder name; existing
 p.add_argument('--control-test',choices=['complete','stop'],help=argparse.SUPPRESS)
 p.add_argument('--prepare-only',action='store_true',help='Export IMU/GT/calibration only, without images or renderer')
 a,kit_args=p.parse_known_args()
-cfg=json.loads(a.config.read_text(encoding='utf-8-sig'))
+cfg=load_capture_config(a.config)
 if a.sequence:cfg['sequence_name']=a.sequence
 if a.duration is not None:cfg['duration_s']=a.duration
 from datetime import datetime

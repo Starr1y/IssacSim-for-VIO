@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import os
 import subprocess
 import sys
 import time
@@ -11,17 +10,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ENV = HERE.parent
+sys.path.insert(0, str(ENV))
 sys.path.insert(0, str(ENV / 'ground_station'))
 from ipc import atomic_json, read_json
+from network_settings import load_network_config
+from project_paths import isaac_environment, isaac_root, load_capture_config, wsl_command, wsl_path
 
-ISAAC = Path('D:/isaac-sim-standalone-6.2.0')
+ISAAC = isaac_root()
 PY = ISAAC / 'kit/python/python.exe'
-OUTPUT = Path('D:/IssacProjects/Outputs/live_sessions')
-
-
-def wslpath(path):
-    path = str(path.resolve())
-    return '/mnt/' + path[0].lower() + path[2:].replace('\\', '/')
+OUTPUT = Path(load_capture_config()['output_root']) / 'live_sessions'
 
 
 def new_run():
@@ -48,8 +45,7 @@ def wait_for(process, ready, timeout, error):
 
 def run_session(run, options, kit_args, config):
     restart = run / 'restart.request'
-    command = ['wsl.exe', '-d', 'Ubuntu-22.04', '--', 'bash',
-               wslpath(HERE / 'start_receiver.sh'), '--run', wslpath(run)]
+    command = wsl_command('bash', wsl_path(HERE / 'start_receiver.sh'), '--run', wsl_path(run))
     if options.no_viewer:
         command.append('--no-viewer')
     with (run / 'stack.log').open('wb') as log:
@@ -62,9 +58,7 @@ def run_session(run, options, kit_args, config):
             wait_for(backend, lambda: ready_file.exists() and marker in ready_file.read_text(errors='replace'),
                      40., 'Receiver not ready. See ' + str(run))
             time.sleep(1)
-            env = os.environ.copy()
-            env.update(PYTHONPATH=str(ISAAC / 'site'), CARB_APP_PATH=str(ISAAC / 'kit'),
-                       ISAAC_PATH=str(ISAAC), EXP_PATH=str(ISAAC / 'apps'))
+            env = isaac_environment(ISAAC)
             source = [str(PY), '-u', str(HERE / 'live_control.py'), '--port', str(config['local_port']),
                       '--session-report', str(run / 'capture.json'),
                       '--receiver-report', str(run / 'receiver_report.json'), *kit_args]
@@ -118,7 +112,7 @@ def main():
     parser.add_argument('--no-browser', action='store_true')
     parser.add_argument('--no-viewer', action='store_true')
     options, kit_args = parser.parse_known_args()
-    config = json.loads((HERE / 'network_config.json').read_text(encoding='utf-8-sig'))
+    config = load_network_config(HERE)
     run = new_run()
     session_file = run / 'station/active_session.json'
     station = station_log = None

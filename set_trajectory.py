@@ -1,6 +1,7 @@
 ﻿"""Update the baked figure-eight trajectory without rebuilding the environment."""
-import argparse, json, math, os, shutil, sys
+import argparse, json, math, shutil
 from pathlib import Path
+from euroc_export import dependencies
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--height',type=float,default=30,help='Nominal altitude in metres')
 p.add_argument('--x-range',type=float,default=40,help='East-west half-span in metres')
@@ -16,9 +17,7 @@ a=p.parse_args()
 if a.duration<=0 or a.hold<0 or a.height<=0: p.error('duration/height must be positive and hold nonnegative')
 if a.x_range<0 or a.y_range<0 or a.z_amplitude<0:p.error('ranges and z-amplitude must be nonnegative')
 root=Path(__file__).resolve().parent
-lib=Path('D:/isaac-sim-standalone-6.2.0/extscache/omni.usd.libs-1.0.3+187cf21b.wx64.r.cp312')
-sys.path.insert(0,str(lib));dll=os.add_dll_directory(str(lib/'bin'))
-from pxr import Usd,Gf
+_,Usd,Gf=dependencies()
 src=root/'openvins_drone_lab.usda'
 dst=a.output.resolve() if a.output else src
 if dst==src:

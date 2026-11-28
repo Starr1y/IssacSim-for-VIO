@@ -5,5 +5,5 @@ if "%~1"=="" (
   pause
   exit /b 2
 )
-"D:\isaac-sim-standalone-6.2.0\kit\python\python.exe" "%~dp0run_and_evaluate.py" "%~1" --result "%~1\openvins_evaluation"
+call "%~dp0scripts\isaac_python.bat" "%~dp0run_and_evaluate.py" "%~1" --result "%~1\openvins_evaluation"
 pause

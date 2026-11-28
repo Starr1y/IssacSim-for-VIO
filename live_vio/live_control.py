@@ -2,13 +2,16 @@
 import argparse,sys,json,time,base64,io,math
 from pathlib import Path
 from datetime import datetime
-HERE=Path(__file__).resolve().parent;ENV=Path('D:/IssacProjects/IsaacSim_OpenVINS_基础环境')
+HERE=Path(__file__).resolve().parent;ENV=HERE.parent
+sys.path.insert(0,str(ENV))
+from project_paths import load_capture_config
 p=argparse.ArgumentParser();p.add_argument('--control-test',action='store_true');p.add_argument('--demo-test',action='store_true');p.add_argument('--performance-baseline',action='store_true');p.add_argument('--session-report',type=Path);p.add_argument('--receiver-report',type=Path);p.add_argument('--station-session',type=Path);p.add_argument('--host',default='127.0.0.1');p.add_argument('--port',type=int,default=18765);a,kit=p.parse_known_args();sys.argv=[sys.argv[0],*kit]
 from isaacsim import SimulationApp
-render_settings=json.loads((ENV/'capture_config.json').read_text(encoding='utf-8-sig')).get('rendering',{})
+cfg=load_capture_config()
+render_settings=cfg.get('rendering',{})
 render_mode='RealTimePathTracing' if a.performance_baseline else render_settings.get('renderer','RaytracedLighting')
 app=SimulationApp({'headless':a.control_test or a.demo_test,'width':1100,'height':720,'renderer':render_mode,'minimal_shading_mode':render_settings.get('minimal_shading_mode',2),'anti_aliasing':3 if a.performance_baseline else 2})
-sys.path.insert(0,str(ENV));sys.path.insert(0,str(ENV/'manual_control'))
+sys.path.insert(0,str(ENV/'manual_control'))
 from euroc_export import dependencies,prepare,write_csv,matrix
 from autopilot import Autopilot
 from imu_noise import ImuNoise
@@ -23,7 +26,7 @@ import omni.usd,omni.timeline,omni.ui as ui,omni.appwindow,carb.input
 import omni.replicator.core as rep
 from omni.kit.viewport.utility import get_active_viewport
 from PIL import Image
-cfg=json.loads((ENV/'capture_config.json').read_text(encoding='utf-8-sig'));controls=json.loads((ENV/'manual_control/control_config.json').read_text(encoding='utf-8-sig'))
+controls=json.loads((ENV/'manual_control/control_config.json').read_text(encoding='utf-8-sig'))
 cfg['rendering']={'renderer':render_mode,'minimal_shading_mode':render_settings.get('minimal_shading_mode',2),'anti_aliasing':3 if a.performance_baseline else 2,'background_writer':not a.performance_baseline}
 cfg['extras']['export_synthetic_geodetic_gt']=False
 cfg['camera']['rt_subframes']=1  # Live mode uses one subframe; first capture below warms up with four.

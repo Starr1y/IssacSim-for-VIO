@@ -1,6 +1,7 @@
 """Run the installed OpenVINS mono/stereo adapter on a selected compatible Isaac sequence."""
 import argparse,json,subprocess,sys,csv
 from pathlib import Path
+from project_paths import ROOT, wsl_command, wsl_path
 p=argparse.ArgumentParser();p.add_argument('sequence',type=Path);p.add_argument('--result',type=Path,required=True);a=p.parse_args()
 a.sequence=a.sequence.resolve();a.result=a.result.resolve();a.result.mkdir(parents=True,exist_ok=True)
 if (a.result/'estimate.tum').exists():raise FileExistsError('Choose a new result folder; estimate.tum already exists')
@@ -11,16 +12,11 @@ if c['resolution_wh']!=[752,480] or c['focal_length_mm']!=4 or c['horizontal_ape
 if not imu['noise_enabled']:raise ValueError('Update the estimator noise calibration before running noise-free captures')
 expected={'gyroscope_noise_density':.00016968,'accelerometer_noise_density':.002,'gyroscope_random_walk':.000019393,'accelerometer_random_walk':.003}
 if any(abs(imu[k]-v)>1e-12 for k,v in expected.items()):raise ValueError('IMU noise differs from estimator profile')
-def wslpath(path):
- path=Path(path).resolve();return '/mnt/'+path.drive[0].lower()+str(path)[2:].replace('\\','/')
 profile='openvins_stereo_config' if c['stereo'] else 'openvins_mono_config'
 if c['stereo'] and c['baseline_m']!=.2:raise ValueError('Stereo profile requires a 0.20m baseline')
-cal=Path('D:/IssacProjects/IsaacSim_OpenVINS_基础环境')/profile/'estimator_config.yaml'
-cmd=['wsl.exe','-d','Ubuntu-22.04','--','/home/starry/isaac_openvins/live_stereo_build/openvins_dataset',wslpath(cal),wslpath(a.sequence),wslpath(a.result/'estimate.tum')]
-if c['stereo']:
- network=json.loads((cal.parent.parent/'live_vio/network_config.json').read_text(encoding='utf-8-sig'))
- library_dir=network.get('estimator_library_dir')
- if library_dir:cmd=cmd[:4]+['env','LD_LIBRARY_PATH='+library_dir]+cmd[4:]
+cal=ROOT/profile/'estimator_config.yaml'
+mode=[] if c['stereo'] else ['--mono']
+cmd=wsl_command('python3',wsl_path(ROOT/'live_vio/run_offline.py'),*mode,wsl_path(cal),wsl_path(a.sequence),wsl_path(a.result/'estimate.tum'))
 with (a.result/'run.log').open('wb') as log:r=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT)
 report={'sequence':str(a.sequence),'exit_code':r.returncode,'input_camera_frames':m['camera_frames_expected_per_camera'],'camera_count':2 if c['stereo'] else 1,'algorithm':'OpenVINS stereo' if c['stereo'] else 'OpenVINS mono','status':'not_evaluated'}
 lines=(a.result/'estimate.tum').read_text().strip().splitlines() if (a.result/'estimate.tum').exists() else []
@@ -28,7 +24,6 @@ report['estimated_poses']=len(lines);report['output_frame_fraction']=len(lines)/
 if not lines:report.update(status='no_estimates',position_rmse_m=None)
 else:
  # Use Isaac's bundled numerical dependencies; no additional Python environment install.
- sys.path.insert(0,'D:/IssacProjects/IsaacSim_OpenVINS_基础环境')
  from euroc_export import dependencies
  np,_,_=dependencies();e=np.array([[float(v) for v in line.split()] for line in lines]);assert np.isfinite(e).all() and np.all(np.diff(e[:,0])>0)
  with (a.sequence/'mav0/state_groundtruth_estimate0/data.csv').open() as f:gt=list(csv.reader(f))[1:]
